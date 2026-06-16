@@ -7,3 +7,11 @@
 ```bash
 dotnet run
 ```
+
+# Modul-Wunschliste
+
+- Uhrzeit, Datum
+- Kalender
+- Chat
+- Wetter
+- Akkustand
