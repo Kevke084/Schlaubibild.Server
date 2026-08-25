@@ -17,7 +17,7 @@ public class ClockModule : IModule
         image.Mutate(ctx =>
         {
             // Draw a border
-            ctx.Draw(Pens.Solid(Color.White, 4), rect);
+            ctx.Draw(Pens.Solid(Color.White, 5), rect);
 
             // Draw the time text
             ctx.DrawText(nowText, Font, Color.White, new PointF(rect.X + 10, rect.Y + 10));

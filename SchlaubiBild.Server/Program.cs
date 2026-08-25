@@ -6,19 +6,22 @@ using SixLabors.ImageSharp.Formats.Bmp;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddSingleton<IModule, ClockModule>();
+builder.Services.AddSingleton<IModule, DateModule>();
+builder.Services.AddSingleton<IModule, CalendarModule>();
 
 var app = builder.Build();
 
 
 app.MapGet("/", async (HttpContext context, IEnumerable<IModule> modules) =>
 {
-    using var image = new Image<SixLabors.ImageSharp.PixelFormats.Rgb24>(200, 200);
+    using var image = new Image<SixLabors.ImageSharp.PixelFormats.Rgb24>(1000, 2000);
 
-    Rectangle panel = new(0, 0, 100, 40);
+    Rectangle panel = new(0, 0, 400, 400);
 
     foreach (var module in modules)
     {
-        await module.RenderAsync(image, panel, CancellationToken.None);
+        await module.RenderAsync(image, panel, CancellationToken.None); // Übergabe - Interface IModule
+        panel.Offset(00,40);
     }
 
     context.Response.Headers.ContentType = "image/bmp";
